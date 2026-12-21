@@ -1,0 +1,87 @@
+<%- include("partials/header") %>
+
+    <a href="/countries" class="back-link">← Back to countries</a>
+
+    <section class="detail">
+        <img class="detail-image" src="<%= country.flag_image_url %>" alt="<%= country.name %>">
+
+        <div class="detail-info">
+            <h1 class="detail-title">
+                <%= country.name %>
+            </h1>
+            <p class="detail-description">
+                <%= country.description %>
+            </p>
+
+            <dl class="detail-list">
+                <dt>Population</dt>
+                <dd>
+                    <%= country.population_millions %> million
+                </dd>
+
+                <dt>Independence</dt>
+                <dd>
+                    <%= country.independence_date %>
+                </dd>
+
+                <dt>Continent</dt>
+                <dd>
+                    <%= country.continent %>
+                </dd>
+
+                <dt>EU member</dt>
+                <dd>
+                    <%= country.is_eu_member ? "Yes" : "No" %>
+                </dd>
+
+                <dt>Languages</dt>
+                <dd>
+                    <%= country.primary_languages.join(", ") %></dd>
+
+            <dt>Favorite dish</dt>
+            <dd>
+                <% if (country.favorite_dish) { %>
+                    <a href=" /dishes/<%=country.favorite_dish.id %>"><%= country.favorite_dish.name %></a>
+                            <% } else { %>
+                                <%= country.favorite_dish.name %>
+                                    <% } %>
+                </dd>
+            </dl>
+        </div>
+    </section>
+
+    <h2>Dishes from <%= country.name %>
+    </h2>
+    <table class="contents_table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Calories</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% for (let dish of dishes) { %>
+                <tr>
+                    <td>
+                        <div class="name_cell">
+                            <img class="avatar" src="<%= dish.image_url %>" alt="<%= dish.name %>">
+                            <span class="element_name">
+                                <%= dish.name %>
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <%= dish.category %>
+                    </td>
+                    <td class="muted">
+                        <%= dish.calories %> kcal
+                    </td>
+                    <td><a class="view-link" href="/dishes/<%= dish.id %>">View</a></td>
+                </tr>
+                <% } %>
+        </tbody>
+    </table>
+
+    <%- include("partials/footer") %>

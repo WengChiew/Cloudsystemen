@@ -1,0 +1,73 @@
+<%- include("partials/header") %>
+    <form action="/countries" method="get" class="filter-form">
+        <input type="text" name="q" value="<%= q %>" placeholder="Search by name...">
+        <input type="hidden" name="sortField" value="<%= sortField %>">
+        <input type="hidden" name="sortDirection" value="<%= sortDirection %>">
+        <button type="submit">Search</button>
+    </form>
+    <table class="contents_table">
+        <thead>
+            <tr>
+                <% for (let header of tableHeaders) { %>
+                    <th>
+                        <a class="sort-link" href="<%= header.link %>">
+                            <%= header.text %>
+                                <%= header.arrow %>
+                        </a>
+                    </th>
+                    <% } %>
+                        <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% countries.forEach(country=> { %>
+                <tr>
+                    <td>
+                        <div class="name_cell">
+                            <img class="avatar" src="<%= country.flag_image_url %>" alt="<%= country.name %>">
+                            <div class="first_column">
+                                <span class="element_name">
+                                    <%= country.name %>
+                                </span>
+                                <span class="subtitle">
+                                    <%= country.description %>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="muted">
+                        <%= country.independence_date %>
+                    </td>
+                    <td>
+                        <div class="tag-list">
+                            <% country.primary_languages.forEach(language=> { %>
+                                <span class="tag">
+                                    <%= language %>
+                                </span>
+                                <% }) %>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="continent continent-<%= country.continent.toLowerCase().replace(/ /g, '-') %>">
+                            <%= country.continent %>
+                        </span>
+                    </td>
+                    <td>
+                        <span class="eu-tag <%= country.is_eu_member ? 'eu-yes' : 'eu-no' %>">
+                            <%= country.is_eu_member ? "EU" : "Non-EU" %>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a class="view-link" href="/countries/<%= country.id %>">View</a>
+                            <% if (user.role==="ADMIN" ) { %>
+                                <a class="view-link" href="/countries/<%= country.id %>/edit">Edit</a>
+                                <% } %>
+                        </div>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
+
+    <%- include("partials/footer") %>
