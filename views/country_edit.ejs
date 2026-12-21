@@ -1,0 +1,44 @@
+<%- include("partials/header") %>
+    <h1>Edit <%= country.name %>
+    </h1>
+
+    <form action="/countries/<%= country.id %>/edit" method="POST">
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="<%= country.name %>" required>
+        </div>
+
+        <div>
+            <label for="population_millions">Population (millions)</label>
+            <input type="number" step="0.01" id="population_millions" name="population_millions"
+                value="<%= country.population_millions %>" required>
+        </div>
+
+        <div>
+            <label for="independence_date">Independence date</label>
+            <input type="date" id="independence_date" name="independence_date" value="<%= country.independence_date %>">
+        </div>
+
+        <div>
+            <label for="continent">Continent</label>
+            <select id="continent" name="continent">
+                <% continents.forEach((continent)=> { %>
+                    <option value="<%= continent %>" <%=continent===country.continent ? "selected" : "" %>><%= continent
+                            %>
+                    </option>
+                    <% }); %>
+            </select>
+        </div>
+
+        <div>
+            <label for="is_eu_member">EU member</label>
+            <select id="is_eu_member" name="is_eu_member">
+                <option value="true" <%=country.is_eu_member ? "selected" : "" %>>Yes</option>
+                <option value="false" <%=!country.is_eu_member ? "selected" : "" %>>No</option>
+            </select>
+        </div>
+
+        <button type="submit">Save</button>
+        <a href="/countries/<%= country.id %>">Cancel</a>
+    </form>
+    <%- include("partials/footer") %>

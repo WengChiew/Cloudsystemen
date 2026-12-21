@@ -1,0 +1,57 @@
+<%- include("partials/header") %>
+    <form action="/dishes" method="get" class="filter-form">
+        <input type="text" name="q" value="<%= q %>" placeholder="Search by name...">
+        <input type="hidden" name="sortField" value="<%= sortField %>">
+        <input type="hidden" name="sortDirection" value="<%= sortDirection %>">
+        <button type="submit">Search</button>
+    </form>
+    <table class="contents_table">
+        <thead>
+            <tr>
+                <% for (let header of tableHeaders) { %>
+                    <th>
+                        <a class="sort-link" href="<%= header.link %>">
+                            <%= header.text %>
+                                <%= header.arrow %>
+                        </a>
+                    </th>
+                    <% } %>
+                        <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% dishes.forEach(dish=> { %>
+                <tr>
+                    <td>
+                        <div class="name_cell">
+                            <img class="avatar" src="<%= dish.image_url %>" alt="<%= dish.name %>">
+                            <div class="first_column">
+                                <span class="element_name">
+                                    <%= dish.name %>
+                                </span>
+                                <span class="subtitle">
+                                    <%= dish.description %>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="category category-<%= dish.category.toLowerCase() %>">
+                            <%= dish.category %>
+                        </span>
+                    </td>
+                    <td>
+                        <span class="spicy-tag <%= dish.is_spicy ? 'spicy-yes' : 'spicy-no' %>">
+                            <%= dish.is_spicy ? "🌶️ Spicy" : "Mild" %>
+                        </span>
+                    </td>
+                    <td class="muted">
+                        <%= dish.calories %> kcal
+                    </td>
+                    <td><a class="view-link" href="/dishes/<%= dish.id %>">View</a></td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
+
+    <%- include("partials/footer") %>

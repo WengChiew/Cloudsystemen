@@ -1,0 +1,46 @@
+<%- include("partials/header") %>
+
+    <a href="/dishes" class="back-link">← Back to dishes</a>
+
+    <section class="detail">
+        <img class="detail-image" src="<%= dish.image_url %>" alt="<%= dish.name %>">
+
+        <div class="detail-info">
+            <h1 class="detail-title">
+                <%= dish.name %>
+            </h1>
+            <p class="detail-description">
+                <%= dish.description %>
+            </p>
+
+            <dl class="detail-list">
+                <dt>Category</dt>
+                <dd>
+                    <%= dish.category %>
+                </dd>
+
+                <dt>Spicy</dt>
+                <dd>
+                    <%= dish.is_spicy ? "Yes 🌶️" : "No" %>
+                </dd>
+
+                <dt>Calories</dt>
+                <dd>
+                    <%= dish.calories %> kcal
+                </dd>
+
+                <dt>Country</dt>
+                <dd>
+                    <% if (country) { %>
+                        <a href="/countries/<%= country.id %>">
+                            <%= country.name %>
+                        </a>
+                        <% } else { %>
+                            –
+                            <% } %>
+                </dd>
+            </dl>
+        </div>
+    </section>
+
+    <%- include("partials/footer") %>
