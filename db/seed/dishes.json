@@ -1,0 +1,182 @@
+[
+  {
+    "id": 101,
+    "name": "Moule-Frites",
+    "description": "Steamed mussels in a white wine and herb broth, served with crispy Belgian fries.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 850,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/moulesFrites.jpg"
+  },
+  {
+    "id": 102,
+    "name": "Belgian Waffle",
+    "description": "Light and crispy waffle with deep pockets, often topped with powdered sugar, cream or fruit.",
+    "category": "Dessert",
+    "is_spicy": false,
+    "calories": 450,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/belgianWaffle.jpg"
+  },
+  {
+    "id": 103,
+    "name": "Coq au Vin",
+    "description": "French classic of chicken slowly braised in red wine with mushrooms, onions and bacon.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 720,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/coqAuVin.jpg"
+  },
+  {
+    "id": 104,
+    "name": "Crème Brûlée",
+    "description": "Rich vanilla custard with a thin layer of caramelized sugar that cracks under your spoon.",
+    "category": "Dessert",
+    "is_spicy": false,
+    "calories": 380,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/cremeBrulee.jpg"
+  },
+  {
+    "id": 105,
+    "name": "Pizza Napoletana",
+    "description": "Neapolitan pizza with a soft, airy crust, San Marzano tomatoes, mozzarella and fresh basil.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 900,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/pizzaNap.jpg"
+  },
+  {
+    "id": 106,
+    "name": "Gelato",
+    "description": "Italian ice cream that is denser and creamier than regular ice cream, in many flavors.",
+    "category": "Dessert",
+    "is_spicy": false,
+    "calories": 250,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/gelato.jpg"
+  },
+  {
+    "id": 107,
+    "name": "Paella Valenciana",
+    "description": "Saffron rice from Valencia cooked in a wide pan with chicken, rabbit and green beans.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 680,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/paellaValenciana.jpg"
+  },
+  {
+    "id": 108,
+    "name": "Churros",
+    "description": "Fried dough sticks rolled in cinnamon sugar, traditionally dipped in thick hot chocolate.",
+    "category": "Dessert",
+    "is_spicy": false,
+    "calories": 520,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/churros.jpg"
+  },
+  {
+    "id": 109,
+    "name": "Sushi",
+    "description": "Vinegared rice combined with raw fish, seafood or vegetables, often wrapped in seaweed.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 500,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/sushi.jpg"
+  },
+  {
+    "id": 110,
+    "name": "Ramen",
+    "description": "Japanese noodle soup in a rich broth, topped with pork, a soft-boiled egg and spring onion.",
+    "category": "Main",
+    "is_spicy": true,
+    "calories": 750,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/ramen.jpg"
+  },
+  {
+    "id": 111,
+    "name": "Tacos al Pastor",
+    "description": "Corn tortillas filled with spit-grilled marinated pork, pineapple, onion and coriander.",
+    "category": "Main",
+    "is_spicy": true,
+    "calories": 600,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/tacosElPasor.jpg"
+  },
+  {
+    "id": 112,
+    "name": "Guacamole",
+    "description": "Mashed avocado dip with lime, onion, tomato and coriander, served with tortilla chips.",
+    "category": "Appetizer",
+    "is_spicy": false,
+    "calories": 230,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/guacamole.jpg"
+  },
+  {
+    "id": 113,
+    "name": "Butter Chicken",
+    "description": "Tender chicken in a creamy, mildly spiced tomato and butter sauce, served with naan or rice.",
+    "category": "Main",
+    "is_spicy": true,
+    "calories": 820,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/butterChicken.jpg"
+  },
+  {
+    "id": 114,
+    "name": "Samosa",
+    "description": "Crispy fried pastry triangles filled with spiced potatoes and peas.",
+    "category": "Snack",
+    "is_spicy": true,
+    "calories": 310,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/samosa.jpg"
+  },
+  {
+    "id": 115,
+    "name": "Pad Thai",
+    "description": "Stir-fried rice noodles with egg, tofu or shrimp, bean sprouts and crushed peanuts.",
+    "category": "Main",
+    "is_spicy": true,
+    "calories": 640,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/padThai.jpg"
+  },
+  {
+    "id": 116,
+    "name": "Tom Yum Goong",
+    "description": "Hot and sour Thai soup with shrimp, lemongrass, galangal, lime leaves and chili.",
+    "category": "Soup",
+    "is_spicy": true,
+    "calories": 290,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/tomYumGoong.jpg"
+  },
+  {
+    "id": 117,
+    "name": "Moussaka",
+    "description": "Greek oven dish with layers of eggplant, spiced minced meat and a creamy béchamel sauce.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 710,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/moussaka.jpg"
+  },
+  {
+    "id": 118,
+    "name": "Baklava",
+    "description": "Sweet pastry of thin filo layers filled with chopped nuts and soaked in honey syrup.",
+    "category": "Dessert",
+    "is_spicy": false,
+    "calories": 430,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/baklava.jpg"
+  },
+  {
+    "id": 119,
+    "name": "Feijoada",
+    "description": "Hearty Brazilian black bean stew with pork and sausage, served with rice and orange slices.",
+    "category": "Main",
+    "is_spicy": false,
+    "calories": 880,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/feijoada.jpg"
+  },
+  {
+    "id": 120,
+    "name": "Pão de Queijo",
+    "description": "Small Brazilian cheese breads, crispy outside and chewy inside, made with tapioca flour.",
+    "category": "Snack",
+    "is_spicy": false,
+    "calories": 180,
+    "image_url": "https://raw.githubusercontent.com/webontwikkeling-2026-2027-s1/projectopdracht-webontwikkeling-WengChiewMa-resources/refs/heads/main/images/paoDeQueijo.jpg"
+  }
+]
