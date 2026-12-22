@@ -9,6 +9,7 @@
   },
   "scripts": {
     "test": "npm run typecheck && vitest run",
+    "build": "tsc",
     "typecheck": "tsc --noEmit",
     "start": "npm run typecheck && node index.ts"
   },
