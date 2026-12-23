@@ -20,6 +20,11 @@ COPY --from=build /app/dist ./dist
 COPY views ./views
 COPY public ./public
 
+ARG APP_VERSION=dev
+ARG BUILD_DATE=unknown
+ENV APP_VERSION=$APP_VERSION
+ENV BUILD_DATE=$BUILD_DATE
+
 USER node
 EXPOSE 3000
 STOPSIGNAL SIGINT
