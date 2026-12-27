@@ -1,0 +1,70 @@
+name: Deploy release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Versie om te installeren, bv. v1.0.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to VPS
+    runs-on: ubuntu-24.04
+    environment: production
+    env:
+      IMAGE_TAG: ${{ inputs.tag }}
+      VPS: ${{ vars.SSH_USER_NAME }}@${{ vars.HOST }}
+      SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup SSH keys
+        env:
+          SSH_KEY_PRIVATE: ${{ secrets.SSH_KEY_PRIVATE }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "$SSH_KEY_PRIVATE" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Create .env
+        env:
+          MONGO_USER: ${{ vars.MONGO_USER }}
+          MONGO_PASSWORD: ${{ secrets.MONGO_PASSWORD }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+          ADMIN_USERNAME: ${{ vars.ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          USER_USERNAME: ${{ vars.USER_USERNAME }}
+          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+        run: |
+          cat > .env <<EOF
+          IMAGE_TAG='$IMAGE_TAG'
+          DEPLOYED_AT='$(date -u +%Y-%m-%dT%H:%M:%SZ)'
+          SITE_ADDRESS='$SITE_ADDRESS'
+          MONGO_USER='$MONGO_USER'
+          MONGO_PASSWORD='$MONGO_PASSWORD'
+          SESSION_SECRET='$SESSION_SECRET'
+          ADMIN_USERNAME='$ADMIN_USERNAME'
+          ADMIN_PASSWORD='$ADMIN_PASSWORD'
+          USER_USERNAME='$USER_USERNAME'
+          USER_PASSWORD='$USER_PASSWORD'
+          EOF
+          chmod 600 .env
+
+      - name: Copy files to the VPS
+        run: |
+          ssh "$VPS" "mkdir -p ~/deploy"
+          scp docker-compose.yml Caddyfile .env "$VPS:deploy/"
+
+      - name: Start the chosen version
+        run: ssh "$VPS" "cd ~/deploy && docker compose pull && docker compose up -d --no-build --wait"
+
+      - name: Smoke test
+        run: |
+          curl --fail --retry 10 --retry-delay 5 --retry-all-errors "https://$SITE_ADDRESS/api/health"
+          curl --fail "https://$SITE_ADDRESS/api/version" | grep "\"version\":\"$IMAGE_TAG\""
