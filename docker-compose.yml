@@ -1,7 +1,6 @@
 services:
   db:
-    build: ./db
-    image: cloudsystemen-db:${APP_VERSION:-dev}
+    image: ghcr.io/wengchiew/cloudsystemen-db:${IMAGE_TAG:-dev}
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
@@ -15,8 +14,7 @@ services:
       retries: 10
 
   app:
-    build: .
-    image: cloudsystemen:${APP_VERSION:-dev}
+    image: ghcr.io/wengchiew/cloudsystemen:${IMAGE_TAG:-dev}
     restart: unless-stopped
     depends_on:
       db:

@@ -1,0 +1,6 @@
+services:
+  db:
+    build: ./db
+
+  app:
+    build: .
