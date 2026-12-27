@@ -19,7 +19,42 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Start temporary database
+        run: |
+          docker build -t test-db ./db
+          docker run -d --name test-db --hostname db -p 27017:27017 -e MONGO_INITDB_ROOT_USERNAME=test -e MONGO_INITDB_ROOT_PASSWORD=test test-db
+          timeout 60 sh -c 'until docker exec test-db mongosh --host db --quiet --eval "db.adminCommand({ ping: 1 })"; do sleep 2; done'
       - run: npm test
         env:
-          MONGO_URI: ${{ secrets.MONGO_URI }}
+          MONGO_URI: mongodb://test:test@localhost:27017/?authSource=admin
       - run: npm audit --audit-level=high
+
+  compose:
+    name: Compose smoke test
+    runs-on: ubuntu-24.04
+    env:
+      # Wegwerpwaarden, alleen voor de CI
+      MONGO_USER: ci-user
+      MONGO_PASSWORD: ci-password
+      SESSION_SECRET: ci-secret
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ci-password
+      USER_USERNAME: user
+      USER_PASSWORD: ci-password
+      SITE_ADDRESS: localhost
+      HTTP_PORT: 8080
+      HTTPS_PORT: 8443
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start stack with docker compose
+        run: docker compose up -d --build --wait
+      - name: Smoke test /api/health
+        run: |
+          docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
+          curl --fail --retry 5 --retry-all-errors --cacert ./caddy-root.crt https://localhost:$HTTPS_PORT/api/health
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v
