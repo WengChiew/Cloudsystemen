@@ -1,0 +1,33 @@
+// 1. Metingen van de VM zelf: CPU, geheugen en schijf
+prometheus.exporter.unix "host" {
+  procfs_path    = "/host/proc"
+  sysfs_path     = "/host/sys"
+  rootfs_path    = "/host/root"
+  set_collectors = ["cpu", "filesystem", "loadavg", "meminfo", "uname"]
+}
+
+// 2. Metingen van de containers
+prometheus.exporter.cadvisor "containers" {
+  docker_only            = true
+  store_container_labels = false
+  enabled_metrics        = ["cpu", "memory"]
+}
+
+// 3. Elke minuut ophalen
+prometheus.scrape "vps" {
+  targets         = array.concat(prometheus.exporter.unix.host.targets, prometheus.exporter.cadvisor.containers.targets)
+  scrape_interval = "60s"
+  forward_to      = [prometheus.remote_write.grafana_cloud.receiver]
+}
+
+// 4. Naar Grafana Cloud sturen
+prometheus.remote_write "grafana_cloud" {
+  endpoint {
+    url = sys.env("PROMETHEUS_URL")
+
+    basic_auth {
+      username = sys.env("PROMETHEUS_USER")
+      password = sys.env("GRAFANA_CLOUD_TOKEN")
+    }
+  }
+}

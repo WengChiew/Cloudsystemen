@@ -41,6 +41,9 @@ jobs:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
           USER_USERNAME: ${{ vars.USER_USERNAME }}
           USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+          PROMETHEUS_URL: ${{ vars.PROMETHEUS_URL }}
+          PROMETHEUS_USER: ${{ vars.PROMETHEUS_USER }}
+          GRAFANA_CLOUD_TOKEN: ${{ secrets.GRAFANA_CLOUD_TOKEN }}
         run: |
           cat > .env <<EOF
           IMAGE_TAG='$IMAGE_TAG'
@@ -53,13 +56,18 @@ jobs:
           ADMIN_PASSWORD='$ADMIN_PASSWORD'
           USER_USERNAME='$USER_USERNAME'
           USER_PASSWORD='$USER_PASSWORD'
+          COMPOSE_PROFILES='monitoring'
+          DOCKER_GID='$(ssh "$VPS" stat -c %g /var/run/docker.sock)'
+          PROMETHEUS_URL='$PROMETHEUS_URL'
+          PROMETHEUS_USER='$PROMETHEUS_USER'
+          GRAFANA_CLOUD_TOKEN='$GRAFANA_CLOUD_TOKEN'
           EOF
           chmod 600 .env
 
       - name: Copy files to the VPS
         run: |
           ssh "$VPS" "mkdir -p ~/deploy"
-          scp docker-compose.yml Caddyfile .env "$VPS:deploy/"
+          scp docker-compose.yml Caddyfile config.alloy .env "$VPS:deploy/"
 
       - name: Start the chosen version
         run: ssh "$VPS" "cd ~/deploy && docker compose pull && docker compose up -d --no-build --wait"

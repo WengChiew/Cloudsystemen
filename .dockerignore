@@ -12,3 +12,4 @@ Dockerfile
 db
 docker-compose*.yml
 Caddyfile
+config.alloy
